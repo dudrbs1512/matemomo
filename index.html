@@ -759,6 +759,9 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
 .motion.loaded .hero-pop .ch{animation:heroPop .9s cubic-bezier(.34,1.8,.5,1) both;animation-delay:calc(.3s + var(--c,0) * 55ms)}
 @keyframes heroPop{0%{opacity:0;transform:translateY(1.1em) rotate(-18deg) scale(.3)}40%{opacity:1}100%{opacity:1;transform:none}}
 .hero h1.hero-pop .line{display:block}
+/* 첫 화면 설명·버튼·체크: 휴대폰은 스크롤하면 등장, 컴퓨터는 바로 보임 */
+@media (min-width:901px){.m-reveal{opacity:1!important;transform:none!important}}
+.hero .m-reveal.is-in{opacity:1;transform:none}
 /* ===== 휴대폰 전용 배치 ===== */
 @media (max-width:900px){
   /* 첫 화면: 고양이 그림을 글 위로 */
@@ -970,12 +973,12 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
     <h1 id="hero-title" class="display"><span class="line">좋은 사람에게 받는,</span><span class="line">기분 좋은 <span class="pchip pchip-heart" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-heart-fill"/></svg></span> 만남.</span></h1>
     <div class="hero-row">
     <div class="hero-copy">
-      <p class="hero-lead"><strong>오늘, 나만을 위한 사람이 필요하다면.</strong> 몸은 편안하게, 마음은 든든하게. 지친 몸을 풀어주는 케어부터 혼자이고 싶지 않은 순간의 동행까지, 여성만을 위한 모모.</p>
-      <div class="hero-cta">
+      <p class="hero-lead reveal m-reveal"><strong>오늘, 나만을 위한 사람이 필요하다면.</strong> 몸은 편안하게, 마음은 든든하게. 지친 몸을 풀어주는 케어부터 혼자이고 싶지 않은 순간의 동행까지, 여성만을 위한 모모.</p>
+      <div class="hero-cta reveal m-reveal" style="--i:1">
         <a href="#contact" class="btn btn-dark"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>예약 상담하기</a>
         <a href="#price" class="btn btn-line">이용 요금 보기</a>
       </div>
-      <ul class="hero-trust">
+      <ul class="hero-trust reveal m-reveal" style="--i:2">
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>여성 고객 전용</li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>24시간 예약 가능</li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>개인정보 비밀 보장</li>
