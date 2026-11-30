@@ -235,10 +235,15 @@ ul,ol{margin:0;padding:0;list-style:none}
 .why-cat img{width:100%;height:auto;filter:drop-shadow(0 20px 26px rgba(0,0,0,.35));transform-origin:50% 0}
 .motion .why-cat img{animation:swingCat 4s ease-in-out infinite}
 @keyframes swingCat{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
-.why-bubble{position:absolute;z-index:2;left:-6%;top:22%;display:grid;place-items:center;width:clamp(58px,6vw,76px);height:clamp(48px,5vw,62px);border-radius:999px;background:var(--cream);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--yellow)}
-.why-bubble::after{content:"";position:absolute;right:10px;bottom:-11px;width:16px;height:16px;background:var(--cream);border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(30deg)}
-.why-bubble svg{width:52%;height:52%;fill:#FF5C93}
-.motion .why-bubble svg{animation:beat 1.4s ease-in-out infinite}
+.why-bubble{position:absolute;z-index:2;left:-8%;top:20%;width:clamp(66px,7vw,90px);aspect-ratio:84/72}
+.why-bubble .wb-shape{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wb-shadow{fill:var(--yellow);opacity:.55}
+.wb-body{fill:var(--cream);stroke:var(--yellow);stroke-width:3;stroke-linejoin:round}
+.why-bubble .wb-heart{position:absolute;left:50%;top:41%;width:34%;height:auto;transform:translate(-62%,-50%);fill:#FF5C93}
+
+
+.motion .why-bubble .wb-heart{animation:beatC 1.4s ease-in-out infinite}
+@keyframes beatC{0%,100%{transform:translate(-62%,-50%) scale(1)}15%{transform:translate(-62%,-50%) scale(1.22)}30%{transform:translate(-62%,-50%) scale(.96)}45%{transform:translate(-62%,-50%) scale(1.1)}}
 @media (max-width:900px){.why-top{grid-template-columns:1fr}.why-cat{justify-self:center;margin-top:0;width:min(60vw,260px)}}
 .card-stack{position:relative;aspect-ratio:1;max-width:400px;width:100%;justify-self:end}
 .cs-card{position:absolute;inset:8%;border-radius:var(--r-lg);overflow:hidden;background:var(--yellow);border:6px solid var(--cream);box-shadow:0 20px 40px rgba(0,0,0,.35);transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
@@ -968,8 +973,8 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
         <p class="lead">신뢰는 진심으로. 모모가 매일 지키는 다섯 가지 약속이에요.</p>
       </div>
       <div class="why-cat reveal" style="--i:1">
-        <span class="why-bubble" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-heart-fill"/></svg></span>
-        <img src="assets/cat-swing-cut.png" alt="그네를 타며 웃고 있는 검은 고양이 모모" width="520" height="640" loading="lazy">
+        <span class="why-bubble" aria-hidden="true"><svg class="wb-shape" viewBox="0 0 84 72"><path class="wb-shadow" d="M30 5 H52 A25 25 0 0 1 66.5 50.4 L71 63 L54 55 H30 A25 25 0 0 1 30 5 Z" transform="translate(2 2)"/><path class="wb-body" d="M30 5 H52 A25 25 0 0 1 66.5 50.4 L71 63 L54 55 H30 A25 25 0 0 1 30 5 Z"/></svg><svg class="wb-heart" viewBox="0 0 24 24"><use href="#i-heart-fill"/></svg></span>
+        <img src="assets/cat-swing-cut.png?v=2" alt="그네를 타며 웃고 있는 검은 고양이 모모" width="520" height="640" loading="lazy">
       </div>
     </div>
     <ol class="why-rows">
