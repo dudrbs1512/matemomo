@@ -542,7 +542,7 @@ html,body{overflow-x:clip} /* 기울어진 띠가 화면 밖으로 1px 삐져나
 /* 당겨 내리는 전체 메뉴 */
 .pull-menu{position:fixed;inset:0;z-index:99;background:var(--ink);color:var(--text-on-dark);overflow-y:auto;transform:translateY(-100%);transition:transform .7s cubic-bezier(.77,0,.18,1)}
 .pull-menu.is-open{transform:none}
-.pull-inner{min-height:100%;display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(24px,5vw,80px);align-items:center;padding-top:calc(var(--header-h) + 32px);padding-bottom:40px}
+.pull-inner{min-height:100%;display:grid;grid-template-columns:1fr auto;gap:clamp(24px,5vw,80px);align-items:end;padding-top:calc(var(--header-h) + 32px);padding-bottom:40px}
 .pull-nav{display:flex;flex-direction:column}
 .pull-nav a{display:flex;align-items:baseline;gap:clamp(12px,2vw,24px);padding:clamp(8px,1.2vw,14px) 0;border-bottom:1px solid var(--line-dark);font-size:clamp(28px,4.6vw,64px);font-weight:800;letter-spacing:-.05em;line-height:1.15;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .6s cubic-bezier(.34,1.56,.64,1),color .25s}
 .pull-nav a i{font-style:normal;font-size:clamp(12px,1vw,14px);font-weight:700;letter-spacing:.1em;color:var(--yellow);min-width:28px}
@@ -554,7 +554,7 @@ html,body{overflow-x:clip} /* 기울어진 띠가 화면 밖으로 1px 삐져나
 .pull-menu.is-open .pull-nav a:nth-child(4){transition-delay:.43s,.43s,0s}
 .pull-menu.is-open .pull-nav a:nth-child(5){transition-delay:.49s,.49s,0s}
 .pull-menu.is-open .pull-nav a:nth-child(6){transition-delay:.55s,.55s,0s}
-.pull-side{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.pull-side{display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding-bottom:12px}
 .pull-preview{width:100%;max-width:320px;aspect-ratio:4/5;border-radius:var(--r-lg);overflow:hidden;background:var(--yellow);border:6px solid var(--cream);transform:rotate(3deg);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
 .pull-preview img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
 .pull-preview.swap{transform:rotate(-3deg) scale(1.03)}
@@ -793,7 +793,7 @@ html,body{overflow-x:clip} /* 기울어진 띠가 화면 밖으로 1px 삐져나
     </a>
     <nav class="nav" id="nav" aria-label="주요 메뉴">
       <a href="#about">소개</a>
-      <a href="#stories">고객이 들려주는 이야기</a>
+      <a href="#stories">고객이 직접 들려주는 이야기</a>
       <a href="#process">이용 절차</a>
       <a href="#price">이용 요금</a>
       <a href="#faq">FAQ</a>
@@ -815,14 +815,13 @@ html,body{overflow-x:clip} /* 기울어진 띠가 화면 밖으로 1px 삐져나
   <div class="container pull-inner">
     <nav class="pull-nav" aria-label="전체 메뉴">
       <a href="#about" data-img="assets/cat-strut.jpg"><i>01</i>소개</a>
-      <a href="#stories" data-img="assets/cat-round.jpg"><i>02</i>고객이 들려주는 이야기</a>
+      <a href="#stories" data-img="assets/cat-round.jpg"><i>02</i>고객이 직접 들려주는 이야기</a>
       <a href="#process" data-img="assets/cat-walk.jpg"><i>03</i>이용 절차</a>
       <a href="#price" data-img="assets/cat-swing.jpg"><i>04</i>이용 요금</a>
       <a href="#faq" data-img="assets/cat-teary.jpg"><i>05</i>FAQ</a>
       <a href="#recruit" data-img="assets/cat-upside.jpg"><i>06</i>매니저 구인</a>
     </nav>
     <div class="pull-side">
-      <div class="pull-preview" aria-hidden="true"><img id="pullPreview" src="assets/cat-strut.jpg" alt="" width="736" height="1318"></div>
       <a href="#contact" class="btn btn-yellow">예약 상담하기</a>
       <p class="pull-slogan">ONLY WOMEN PREMIUM SERVICE<span>신뢰는 진심으로</span></p>
     </div>
@@ -835,7 +834,7 @@ html,body{overflow-x:clip} /* 기울어진 띠가 화면 밖으로 1px 삐져나
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="container hero-inner">
     <p class="ow-badge hero-badge"><span class="seal"><img src="assets/logo-cat.png" alt="" width="420" height="490"></span>ONLY WOMEN PREMIUM SERVICE</p>
-    <h1 id="hero-title" class="display"><span class="line">좋은 <span class="pchip" aria-hidden="true"><img src="assets/cat-round.jpg" alt="" width="736" height="1318"></span> 사람에게 받는,</span><span class="line">기분 좋은 <span class="pchip pchip-heart" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-heart-fill"/></svg></span> 관리.</span></h1>
+    <h1 id="hero-title" class="display"><span class="line">좋은 사람에게 받는,</span><span class="line">기분 좋은 <span class="pchip pchip-heart" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-heart-fill"/></svg></span> 관리.</span></h1>
     <div class="hero-row">
     <div class="hero-copy">
       <p class="hero-lead"><strong>오늘, 나만을 위한 사람이 필요하다면.</strong> 몸은 편안하게, 마음은 든든하게. 지친 몸을 풀어주는 케어부터 혼자이고 싶지 않은 순간의 동행까지, 여성만을 위한 모모.</p>
@@ -942,7 +941,7 @@ html,body{overflow-x:clip} /* 기울어진 띠가 화면 밖으로 1px 삐져나
     <div class="head head-split reveal">
       <div>
         <span class="eyebrow">Stories</span>
-        <h2 class="h2" id="stories-title">고객이 들려주는<br>이야기</h2>
+        <h2 class="h2" id="stories-title">고객이 직접 들려주는<br>이야기</h2>
       </div>
       <p class="lead">모모와 함께한 시간, 솔직한 이야기를 들려주세요. 고객님의 한마디가 망설이는 다른 분께 가장 믿음직한 안내가 돼요.</p>
     </div>
@@ -1234,7 +1233,7 @@ html,body{overflow-x:clip} /* 기울어진 띠가 화면 밖으로 1px 삐져나
         <p class="slogan">ONLY WOMEN PREMIUM SERVICE<span>신뢰는 진심으로</span></p>
       </div>
       <nav aria-label="하단 메뉴">
-        <a href="#about">소개</a><a href="#stories">고객이 들려주는 이야기</a><a href="#process">이용 절차</a><a href="#price">이용 요금</a><a href="#faq">FAQ</a><a href="#recruit">매니저 구인</a><a href="#contact">예약 상담</a>
+        <a href="#about">소개</a><a href="#stories">고객이 직접 들려주는 이야기</a><a href="#process">이용 절차</a><a href="#price">이용 요금</a><a href="#faq">FAQ</a><a href="#recruit">매니저 구인</a><a href="#contact">예약 상담</a>
       </nav>
     </div>
     <p class="footer-word" aria-hidden="true"><span>m</span><span>o</span><span>m</span><span>o</span><img class="fw-cat" src="assets/logo-cat.png" alt="" width="420" height="490" loading="lazy"></p>
