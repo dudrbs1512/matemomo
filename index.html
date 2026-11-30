@@ -183,6 +183,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .marquee:hover .marquee-track{animation-play-state:paused}
 @keyframes marquee{to{transform:translateX(-50%)}}
 .marquee{width:calc(100% + 60px);margin-left:-30px}
+/* 기울어진 띠 뒤로 위·아래 섹션 색이 이어지게 (흰 틈 방지) */
+.band-wrap{position:relative;z-index:2;background:linear-gradient(var(--yellow) 50%,var(--ink) 50%);overflow:hidden;padding-block:14px;margin-block:-14px}
+.band-wrap .marquee{margin-block:0}
 .marquee-pink{background:#FF7FAA;color:var(--ink);transform:rotate(1.2deg);box-shadow:none;border-block:2px solid var(--ink)}
 .marquee-pink .mq-group b.kr{color:var(--ink)}
 .marquee-pink .mq-group .icon{color:var(--ink);fill:var(--ink)}
@@ -1045,14 +1048,14 @@ html,body{overflow-x:clip} /* 기울어진 띠가 화면 밖으로 1px 삐져나
 </section>
 
 <!-- 24H 분홍 흐르는 띠 -->
-<div class="marquee marquee-pink" role="note" aria-label="24시간 상담, 예약, 이용 가능">
+<div class="band-wrap"><div class="marquee marquee-pink" role="note" aria-label="24시간 상담, 예약, 이용 가능">
   <div class="marquee-track" aria-hidden="true">
     <span class="mq-group"><b>24H OPEN</b><svg class="icon"><use href="#i-heart-fill"/></svg><b class="kr">24시간 상담 · 예약 · 이용 가능</b><svg class="icon"><use href="#i-paw"/></svg></span>
     <span class="mq-group"><b>24H OPEN</b><svg class="icon"><use href="#i-heart-fill"/></svg><b class="kr">24시간 상담 · 예약 · 이용 가능</b><svg class="icon"><use href="#i-paw"/></svg></span>
     <span class="mq-group"><b>24H OPEN</b><svg class="icon"><use href="#i-heart-fill"/></svg><b class="kr">24시간 상담 · 예약 · 이용 가능</b><svg class="icon"><use href="#i-paw"/></svg></span>
     <span class="mq-group"><b>24H OPEN</b><svg class="icon"><use href="#i-heart-fill"/></svg><b class="kr">24시간 상담 · 예약 · 이용 가능</b><svg class="icon"><use href="#i-paw"/></svg></span>
   </div>
-</div>
+</div></div>
 
 <!-- ============ 이용 요금 (dark) ============ -->
 <section class="section dark on-dark" id="price" aria-labelledby="price-title">
