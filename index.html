@@ -182,7 +182,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .mq-group b.kr{letter-spacing:-.02em;color:var(--yellow)}
 .mq-group .icon{width:clamp(18px,2vw,26px);height:clamp(18px,2vw,26px);color:var(--yellow);fill:var(--yellow);stroke:none}
 .motion .marquee-track{animation:marquee 28s linear infinite}
-.motion:not(.loaded) .marquee-track,.motion:not(.loaded) .hearts .h,.motion:not(.loaded) .couple img{animation-play-state:paused!important}
+.motion:not(.ready) .marquee-track,.motion:not(.ready) .hearts .h,.motion:not(.ready) .couple img{animation-play-state:paused!important}
 .marquee:hover .marquee-track{animation-play-state:paused}
 @keyframes marquee{to{transform:translateX(-50%)}}
 .marquee{width:calc(100% + 60px);margin-left:-30px}
@@ -549,7 +549,21 @@ html,body{overflow-x:clip} /* 기울어진 띠가 화면 밖으로 1px 삐져나
 /* 로딩 화면 */
 .loader{position:fixed;inset:0;z-index:2000;background:var(--yellow);display:none;align-items:center;justify-content:center;transition:opacity .45s ease,transform .55s cubic-bezier(.22,1,.36,1),visibility 0s linear .55s;will-change:opacity,transform;transform:translate3d(0,0,0);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .motion .loader{display:flex}
-.loaded .loader{opacity:0;transform:translate3d(0,-24px,0);visibility:hidden;pointer-events:none}
+/* 1단계: 로고만 먼저 사라짐 → 2단계: 같은 노란 배경이라 배경은 티 없이 사라짐 (아래 페이지가 비쳐 겹쳐 보이지 않게) */
+.loader-inner{transition:opacity .28s ease,transform .32s ease}
+.loaded .loader-inner{opacity:0;transform:scale(.9)}
+.loaded .loader{opacity:0;transition:opacity .18s linear .26s,visibility 0s linear .45s;visibility:hidden;pointer-events:none}
+/* 글꼴이 늦게 바뀌어 로고가 위아래로 튀지 않도록: 시스템 굵은 글꼴 + 고정 높이 */
+.loader-word{font-family:"Arial Black","Helvetica Neue",Arial,sans-serif!important;font-weight:900!important;height:1em;line-height:1!important;letter-spacing:-.05em!important}
+.loader-inner{height:calc(76px + 8px + clamp(56px,10vw,120px));justify-content:flex-start}
+.loader-inner img{width:72px;height:84px;object-fit:contain}
+/* 로딩 화면이 걷힐 때까지 첫 화면 내용은 숨겨 두었다가, 걷힌 뒤 차례로 등장 */
+.motion:not(.ready) .hero .ow-badge,.motion:not(.ready) .hero-visual,.motion:not(.ready) .header{opacity:0;transform:translateY(14px)}
+.motion .hero .ow-badge,.motion .hero-visual{transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+.motion .header{transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1),background-color .26s,box-shadow .26s}
+.motion.ready .hero .ow-badge{transition-delay:.05s}
+.motion.ready .hero-visual{transition-delay:.15s}
+.motion.ready .header{transition-delay:0s}
 .loader-inner{display:flex;flex-direction:column;align-items:center;gap:8px}
 .loader-inner img{width:72px;height:auto}
 .loader-word{display:flex;font-weight:800;font-size:clamp(56px,10vw,120px);letter-spacing:-.06em;line-height:1;color:var(--ink)}
@@ -637,8 +651,8 @@ html,body{overflow-x:clip} /* 기울어진 띠가 화면 밖으로 1px 삐져나
 .mask-in{display:block;transition:transform 1.1s cubic-bezier(.19,1,.22,1);transition-delay:calc(var(--l,0) * 110ms)}
 .motion .split .mask-in{transform:translateY(110%)}
 .motion .split.is-in .mask-in{transform:none}
-.motion:not(.loaded) .hero .mask-in{transform:translateY(110%)!important}
-.motion:not(.loaded) .hero .reveal{opacity:0!important}
+.motion:not(.ready) .hero .mask-in{transform:translateY(110%)!important}
+.motion:not(.ready) .hero .reveal{opacity:0!important}
 .hero h1 .mask-in{white-space:nowrap}
 
 /* 소개: 사진을 끼운 큰 문장 + 스티커 카드 */
@@ -766,7 +780,7 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
 .hero-pop .ch{display:inline-block;transition:none!important}
 .hero-pop .pchip.ch{display:inline-grid}
 .motion .hero-pop .ch{opacity:0}
-.motion.loaded .hero-pop .ch{animation:heroPop .9s cubic-bezier(.34,1.8,.5,1) both;animation-delay:calc(.45s + var(--c,0) * 55ms)}
+.motion.ready .hero-pop .ch{animation:heroPop .9s cubic-bezier(.34,1.8,.5,1) both;animation-delay:calc(.2s + var(--c,0) * 55ms)}
 @keyframes heroPop{0%{opacity:0;transform:translateY(1.1em) rotate(-18deg) scale(.3)}40%{opacity:1}100%{opacity:1;transform:none}}
 .hero h1.hero-pop .line{display:block}
 /* 첫 화면 설명·버튼·체크: 휴대폰은 스크롤하면 등장, 컴퓨터는 바로 보임 */
@@ -783,7 +797,7 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
   /* 첫 화면 제목: 로딩이 걷힌 뒤 글자가 크게 튀어 오르며 등장 */
   .hero-pop .ch{transition:none!important}
   .motion .hero-pop .ch{opacity:0}
-  .motion.loaded .hero-pop .ch{animation:heroPop .9s cubic-bezier(.34,1.8,.5,1) both;animation-delay:calc(.45s + var(--c,0) * 55ms)}
+  .motion.ready .hero-pop .ch{animation:heroPop .9s cubic-bezier(.34,1.8,.5,1) both;animation-delay:calc(.2s + var(--c,0) * 55ms)}
   @keyframes heroPop{0%{opacity:0;transform:translateY(1.1em) rotate(-18deg) scale(.3)}40%{opacity:1}100%{opacity:1;transform:none}}
   /* MENU 태그: 들어오자마자 더 빠르게 흔들림 */
   .motion .pull:not([aria-expanded="true"]) .pull-tag{animation:swingFast 1.8s ease-in-out .3s infinite}
@@ -1549,7 +1563,13 @@ var SUPABASE_KEY = 'sb_publishable_slRDoOFCNfW2BM1iEEjbOA_ZEzZ9rmT';   // 예: e
   }
 
   /* 1) 로딩 화면: 글자가 튀어 오른 뒤 위로 걷힘 */
-  function done(){ root.classList.add('loaded'); var l = document.getElementById('loader'); if(l) setTimeout(function(){ l.style.display = 'none'; }, 1000); }
+  function done(){
+    if(root.classList.contains('loaded')) return;
+    root.classList.add('loaded');
+    var l = document.getElementById('loader');
+    setTimeout(function(){ root.classList.add('ready'); }, 420);       // 로딩 화면이 다 걷힌 뒤 첫 화면 등장
+    if(l) setTimeout(function(){ l.style.display = 'none'; }, 600);
+  }
   if(motion){
     var t0 = Date.now(), fin = false;
     // 이미지·글꼴 준비가 끝나고 화면을 한 번 그린 뒤에 걷어야 끊김이 없음
@@ -1558,7 +1578,7 @@ var SUPABASE_KEY = 'sb_publishable_slRDoOFCNfW2BM1iEEjbOA_ZEzZ9rmT';   // 예: e
     if(document.readyState === 'complete') ready(); else window.addEventListener('load', ready);
     setTimeout(go, 2600); // 이미지가 늦어도 최대 2.6초 안에 열림
     setTimeout(function(){ if(!root.classList.contains('loaded')) done(); }, 3600); // 화면 그리기가 멈춰도 반드시 열림
-  } else { done(); }
+  } else { done(); root.classList.add('ready'); }
 
   /* 2) 버튼·링크 글자가 위로 굴러가는 효과 (텍스트만 감쌈) */
   each('.nav a, .pull-nav a, .header-cta, .hero-cta .btn, .pcard .btn, .footer nav a, .pull-side .btn', function(el){
@@ -1745,9 +1765,9 @@ var SUPABASE_KEY = 'sb_publishable_slRDoOFCNfW2BM1iEEjbOA_ZEzZ9rmT';   // 예: e
     if(!cta || !badge || !hv) return;
     badge.style.marginTop = ''; hv.style.marginTop = ''; cta.style.marginTop = '';
     if(!mq.matches) return;
-    var vh = document.documentElement.clientHeight;   // iOS 툴바 변화에 흔들리지 않는 높이
+    var vh = Math.min(window.innerHeight || 9999, document.documentElement.clientHeight);   // 카카오톡·사파리에서 실제로 보이는 높이
     var top = cta.getBoundingClientRect().top + window.scrollY;
-    var extra = Math.min(300, vh + 4 - top);              // 버튼이 첫 화면 아래에 오도록 필요한 높이 (태블릿처럼 아주 긴 화면은 최대 300px만)
+    var extra = Math.min(300, vh + 24 - top);              // 버튼이 첫 화면 아래에 오도록 필요한 높이 (태블릿처럼 아주 긴 화면은 최대 300px만)
     if(extra > 0){
       badge.style.marginTop = Math.round(extra * .45) + 'px';
       hv.style.marginTop = Math.round(4 + extra * .55) + 'px';
