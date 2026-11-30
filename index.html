@@ -185,7 +185,13 @@ ul,ol{margin:0;padding:0;list-style:none}
 .marquee{width:calc(100% + 60px);margin-left:-30px}
 /* 기울어진 띠 뒤로 위·아래 섹션 색이 이어지게 (흰 틈 방지) */
 .band-wrap{position:relative;z-index:2;background:linear-gradient(var(--yellow) 50%,var(--ink) 50%);overflow:hidden;padding-block:14px;margin-block:-14px}
-.band-wrap .marquee{margin-block:0}
+.band-wrap .marquee{margin-block:0;box-shadow:none}
+.band-wrap.band-y{background:var(--yellow)}
+/* 띠를 기울이지 않고 수평으로, 글자는 가운데 정렬 */
+.band-wrap{padding-block:0!important;margin-block:0!important;background:none!important}
+.marquee,.marquee-pink{transform:none!important;width:100%!important;margin:0!important;display:flex;align-items:center}
+.marquee-pink{border-block:0!important}
+.marquee .mq-group{align-items:center}
 .marquee-pink{background:#FF7FAA;color:var(--ink);transform:rotate(1.2deg);box-shadow:none;border-block:2px solid var(--ink)}
 .marquee-pink .mq-group b.kr{color:var(--ink)}
 .marquee-pink .mq-group .icon{color:var(--ink);fill:var(--ink)}
@@ -880,14 +886,14 @@ html,body{overflow-x:clip} /* 기울어진 띠가 화면 밖으로 1px 삐져나
 </section>
 
 <!-- ONLY WOMEN 흐르는 띠 -->
-<div class="marquee" role="note" aria-label="ONLY WOMEN PREMIUM SERVICE, 신뢰는 진심으로">
+<div class="band-wrap band-y"><div class="marquee" role="note" aria-label="ONLY WOMEN PREMIUM SERVICE, 신뢰는 진심으로">
   <div class="marquee-track" aria-hidden="true">
     <span class="mq-group"><b>ONLY WOMEN</b><svg class="icon"><use href="#i-paw"/></svg><b>PREMIUM SERVICE</b><svg class="icon"><use href="#i-paw"/></svg><b class="kr">신뢰는 진심으로</b><svg class="icon"><use href="#i-paw"/></svg></span>
     <span class="mq-group"><b>ONLY WOMEN</b><svg class="icon"><use href="#i-paw"/></svg><b>PREMIUM SERVICE</b><svg class="icon"><use href="#i-paw"/></svg><b class="kr">신뢰는 진심으로</b><svg class="icon"><use href="#i-paw"/></svg></span>
     <span class="mq-group"><b>ONLY WOMEN</b><svg class="icon"><use href="#i-paw"/></svg><b>PREMIUM SERVICE</b><svg class="icon"><use href="#i-paw"/></svg><b class="kr">신뢰는 진심으로</b><svg class="icon"><use href="#i-paw"/></svg></span>
     <span class="mq-group"><b>ONLY WOMEN</b><svg class="icon"><use href="#i-paw"/></svg><b>PREMIUM SERVICE</b><svg class="icon"><use href="#i-paw"/></svg><b class="kr">신뢰는 진심으로</b><svg class="icon"><use href="#i-paw"/></svg></span>
   </div>
-</div>
+</div></div>
 
 <!-- ============ 소개 ============ -->
 <section class="section bg-yellow" id="about" aria-labelledby="about-title">
