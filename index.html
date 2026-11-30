@@ -752,6 +752,13 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
 .motion .cc-spark.s2{animation-delay:.5s}.motion .cc-spark.s3{animation-delay:1s}
 @keyframes sparkPop{0%,100%{transform:scale(.6) rotate(-10deg);opacity:.4}50%{transform:scale(1.1) rotate(8deg);opacity:1}}
 @media (max-width:900px){.contact-photo.contact-cat{aspect-ratio:auto!important}.contact-cat img{width:min(80%,340px)}}
+/* 첫 화면 제목: 로딩이 걷힌 뒤 글자가 하나씩 크게 튀어 오르며 등장 (모든 화면) */
+.hero-pop .ch{display:inline-block;transition:none!important}
+.hero-pop .pchip.ch{display:inline-grid}
+.motion .hero-pop .ch{opacity:0}
+.motion.loaded .hero-pop .ch{animation:heroPop .9s cubic-bezier(.34,1.8,.5,1) both;animation-delay:calc(.3s + var(--c,0) * 55ms)}
+@keyframes heroPop{0%{opacity:0;transform:translateY(1.1em) rotate(-18deg) scale(.3)}40%{opacity:1}100%{opacity:1;transform:none}}
+.hero h1.hero-pop .line{display:block}
 /* ===== 휴대폰 전용 배치 ===== */
 @media (max-width:900px){
   /* 첫 화면: 고양이 그림을 글 위로 */
@@ -1548,7 +1555,7 @@ var SUPABASE_KEY = 'sb_publishable_slRDoOFCNfW2BM1iEEjbOA_ZEzZ9rmT';   // 예: e
 
   /* 3-0) 휴대폰: 첫 화면 제목도 글자 하나씩 톡톡 튀어 오르게 (예약 상담 제목과 같은 모션) */
   var heroH = document.getElementById('hero-title');
-  if(heroH && window.matchMedia('(max-width: 900px)').matches){
+  if(heroH){
     heroH.classList.remove('display');
     var hk = 0;
     (function wrap(node){
