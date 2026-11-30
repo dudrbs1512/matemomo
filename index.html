@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#FFC700">
 <link rel="icon" href="assets/logo-cat.png">
 <link rel="preload" as="image" href="assets/logo-cat.png">
+<link rel="preload" as="image" href="assets/cat-couple.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>
@@ -181,6 +182,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .mq-group b.kr{letter-spacing:-.02em;color:var(--yellow)}
 .mq-group .icon{width:clamp(18px,2vw,26px);height:clamp(18px,2vw,26px);color:var(--yellow);fill:var(--yellow);stroke:none}
 .motion .marquee-track{animation:marquee 28s linear infinite}
+.motion:not(.loaded) .marquee-track,.motion:not(.loaded) .hearts .h,.motion:not(.loaded) .couple img{animation-play-state:paused!important}
 .marquee:hover .marquee-track{animation-play-state:paused}
 @keyframes marquee{to{transform:translateX(-50%)}}
 .marquee{width:calc(100% + 60px);margin-left:-30px}
@@ -545,11 +547,11 @@ html,body{overflow-x:clip} /* 기울어진 띠가 화면 밖으로 1px 삐져나
 .eyebrow{font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px}
 
 /* 로딩 화면 */
-.loader{position:fixed;inset:0;z-index:2000;background:var(--yellow);display:none;align-items:center;justify-content:center;transition:transform .8s cubic-bezier(.77,0,.18,1);will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden;contain:strict}
+.loader{position:fixed;inset:0;z-index:2000;background:var(--yellow);display:none;align-items:center;justify-content:center;transition:opacity .45s ease,transform .55s cubic-bezier(.22,1,.36,1),visibility 0s linear .55s;will-change:opacity,transform;transform:translate3d(0,0,0);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .motion .loader{display:flex}
-.loaded .loader{transform:translate3d(0,-100%,0)}
+.loaded .loader{opacity:0;transform:translate3d(0,-24px,0);visibility:hidden;pointer-events:none}
 .loader-inner{display:flex;flex-direction:column;align-items:center;gap:8px}
-.loader-inner img{width:72px;height:auto;will-change:transform;animation:loaderBob .9s ease-in-out infinite alternate}
+.loader-inner img{width:72px;height:auto}
 .loader-word{display:flex;font-weight:800;font-size:clamp(56px,10vw,120px);letter-spacing:-.06em;line-height:1;color:var(--ink)}
 .loader-word span{display:inline-block;will-change:transform,opacity;animation:loaderPop .6s cubic-bezier(.34,1.56,.64,1) both}
 .loader-word span:nth-child(2){animation-delay:.08s}.loader-word span:nth-child(3){animation-delay:.16s}.loader-word span:nth-child(4){animation-delay:.24s}
@@ -764,12 +766,13 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
 .hero-pop .ch{display:inline-block;transition:none!important}
 .hero-pop .pchip.ch{display:inline-grid}
 .motion .hero-pop .ch{opacity:0}
-.motion.loaded .hero-pop .ch{animation:heroPop .9s cubic-bezier(.34,1.8,.5,1) both;animation-delay:calc(.3s + var(--c,0) * 55ms)}
+.motion.loaded .hero-pop .ch{animation:heroPop .9s cubic-bezier(.34,1.8,.5,1) both;animation-delay:calc(.45s + var(--c,0) * 55ms)}
 @keyframes heroPop{0%{opacity:0;transform:translateY(1.1em) rotate(-18deg) scale(.3)}40%{opacity:1}100%{opacity:1;transform:none}}
 .hero h1.hero-pop .line{display:block}
 /* 첫 화면 설명·버튼·체크: 휴대폰은 스크롤하면 등장, 컴퓨터는 바로 보임 */
 @media (min-width:901px){.m-reveal{opacity:1!important;transform:none!important}}
 .hero .m-reveal.is-in{opacity:1;transform:none}
+@media (max-width:900px){.header.is-scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--yellow)}}
 /* ===== 휴대폰 전용 배치 ===== */
 @media (max-width:900px){
   /* 첫 화면: 고양이 그림을 글 위로 */
@@ -780,7 +783,7 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
   /* 첫 화면 제목: 로딩이 걷힌 뒤 글자가 크게 튀어 오르며 등장 */
   .hero-pop .ch{transition:none!important}
   .motion .hero-pop .ch{opacity:0}
-  .motion.loaded .hero-pop .ch{animation:heroPop .9s cubic-bezier(.34,1.8,.5,1) both;animation-delay:calc(.3s + var(--c,0) * 55ms)}
+  .motion.loaded .hero-pop .ch{animation:heroPop .9s cubic-bezier(.34,1.8,.5,1) both;animation-delay:calc(.45s + var(--c,0) * 55ms)}
   @keyframes heroPop{0%{opacity:0;transform:translateY(1.1em) rotate(-18deg) scale(.3)}40%{opacity:1}100%{opacity:1;transform:none}}
   /* MENU 태그: 들어오자마자 더 빠르게 흔들림 */
   .motion .pull:not([aria-expanded="true"]) .pull-tag{animation:swingFast 1.8s ease-in-out .3s infinite}
@@ -997,7 +1000,7 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
     </div>
     <div class="hero-visual">
       <div class="couple">
-        <img src="assets/cat-couple.png?v=3" alt="양쪽 벽 뒤에서 빼꼼 내다보는 검은 고양이 두 마리가 볼을 붉히며 서로 마주 보는 모습, 오른쪽 고양이는 분홍 리본을 달았다" width="820" height="800" fetchpriority="high">
+        <img src="assets/cat-couple.jpg" decoding="async" alt="양쪽 벽 뒤에서 빼꼼 내다보는 검은 고양이 두 마리가 볼을 붉히며 서로 마주 보는 모습, 오른쪽 고양이는 분홍 리본을 달았다" width="820" height="800" fetchpriority="high">
         <span class="hearts" aria-hidden="true">
           <svg class="h h1" viewBox="0 0 24 24"><use href="#i-heart-fill"/></svg>
           <svg class="h h2" viewBox="0 0 24 24"><use href="#i-heart-fill"/></svg>
@@ -1731,19 +1734,30 @@ var SUPABASE_KEY = 'sb_publishable_slRDoOFCNfW2BM1iEEjbOA_ZEzZ9rmT';   // 예: e
     li.addEventListener('click', toggle);
     li.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); } });
   });
-  // 휴대폰: 예약 버튼·체크 항목이 첫 화면 아래에서 시작하도록 (스크롤하면 올라오며 등장)
+  // 휴대폰: 첫 화면은 '제목 + 고양이 + 설명'까지 꽉 차게, 예약 버튼은 스크롤하면 바로 이어서 등장
+  // 설명과 버튼 사이에는 여백을 만들지 않고, 남는 공간은 위쪽(헤더~배지, 제목~고양이)에 나눠 줌
   var cta = document.querySelector('.hero-cta');
+  var badge = document.querySelector('.hero .ow-badge');
+  var hv = document.querySelector('.hero-visual');
   var mq = window.matchMedia('(max-width: 900px)');
+  var lastW = 0;
   function place(){
-    if(!cta) return;
-    cta.style.marginTop = '';
+    if(!cta || !badge || !hv) return;
+    badge.style.marginTop = ''; hv.style.marginTop = ''; cta.style.marginTop = '';
     if(!mq.matches) return;
+    var vh = document.documentElement.clientHeight;   // iOS 툴바 변화에 흔들리지 않는 높이
     var top = cta.getBoundingClientRect().top + window.scrollY;
-    var vh = window.innerHeight;
-    if(top < vh + 8) cta.style.setProperty('margin-top', (14 + (vh + 8 - top)) + 'px', 'important');
+    var extra = Math.min(300, vh + 4 - top);              // 버튼이 첫 화면 아래에 오도록 필요한 높이 (태블릿처럼 아주 긴 화면은 최대 300px만)
+    if(extra > 0){
+      badge.style.marginTop = Math.round(extra * .45) + 'px';
+      hv.style.marginTop = Math.round(4 + extra * .55) + 'px';
+    }
   }
   window.addEventListener('load', place);
-  window.addEventListener('resize', function(){ if(window.scrollY < 10) place(); });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  // iOS는 스크롤할 때 주소창 때문에 resize가 자주 발생하므로, 가로 폭이 바뀔 때만 다시 계산
+  window.addEventListener('resize', function(){ if(window.innerWidth !== lastW){ lastW = window.innerWidth; place(); } });
+  lastW = window.innerWidth;
   place();
 })();
 
