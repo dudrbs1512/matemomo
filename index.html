@@ -748,6 +748,9 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
 .motion .cc-spark.s2{animation-delay:.5s}.motion .cc-spark.s3{animation-delay:1s}
 @keyframes sparkPop{0%,100%{transform:scale(.6) rotate(-10deg);opacity:.4}50%{transform:scale(1.1) rotate(8deg);opacity:1}}
 @media (max-width:900px){.contact-photo.contact-cat{aspect-ratio:auto!important}.contact-cat img{width:min(80%,340px)}}
+.contact-title-r,.contact-eyebrow-r{text-align:right;justify-content:flex-end;width:100%}
+.contact-eyebrow-r{display:flex}
+@media (max-width:900px){.contact-title-r{text-align:left}.contact-eyebrow-r{justify-content:flex-start}}
 /* ============ 모바일·태블릿 최적화 ============ */
 /* 태블릿(601~900px): 요금은 기본 요금 전체 폭 + 연장·예약금 2단 */
 @media (min-width:601px) and (max-width:900px){
@@ -953,7 +956,7 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
     <div class="about-split">
       <div class="about-head">
         <span class="eyebrow reveal">About momo</span>
-        <h2 class="h2" id="about-title">여성 고객만을 위한<br>프리미엄 역할대행 서비스, 모모</h2>
+        <h2 class="h2" id="about-title">여성 고객만을 위한<br>프리미엄 서비스 역할대행, 모모</h2>
       </div>
       <ul class="about-lead about-points reveal">
         <li><svg class="icon" aria-hidden="true"><use href="#i-paw"/></svg>필요한 순간 나만의 바디 테라피 전문 파트너</li>
@@ -973,7 +976,7 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
       </article>
       <figure class="feature feature-quote reveal" style="--i:2">
         <span class="mark" aria-hidden="true">“</span>
-        <blockquote>쉬는 시간만큼은 <br>아무 걱정 없이. <br>그게 모모가 가장 먼저 <br>지키는 약속이에요.</blockquote>
+        <blockquote>함께하는 시간만큼은 <br>아무 걱정 없이. <br>모모가 가장 먼저 <br>지키는 약속이에요.</blockquote>
         <figcaption>— momo, 신뢰는 진심으로</figcaption>
       </figure>
       <article class="feature reveal" style="--i:3">
@@ -1153,7 +1156,7 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
       <article class="pcard reveal" style="--i:1">
         <div class="label"><b>추가 연장</b><i>60분</i></div>
         <p class="amount num">100,000<small>원</small></p>
-        <p class="desc">조금 더 쉬고 싶을 땐 60분 단위로 연장할 수 있어요. 편안하게 이용하세요.</p>
+        <p class="desc">조금 더 함께 있고 싶을 땐 60분 단위로 연장할 수 있어요. 편안하게 이용하세요.</p>
       </article>
       <article class="pcard reveal" style="--i:2">
         <div class="label"><b>예약금</b><i>처음 이용 고객</i></div>
@@ -1185,8 +1188,12 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
         <p class="a">네, 모모는 여성 고객님 전용 서비스예요. 여성 고객님이 처음부터 끝까지 안심하고 쉬실 수 있도록 운영해요.</p>
       </details>
       <details class="faq-item reveal" style="--i:1">
-        <summary><span><span class="q">Q.</span>어떤 마사지인가요?</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
-        <p class="a">피로 회복과 컨디션 관리를 위한 건전한 바디 마사지예요. 서비스와 관계없는 요청은 정중히 거절하고 있어요.</p>
+        <summary><span><span class="q">Q.</span>어떤 테라피인가요?</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <p class="a">피로 회복과 컨디션 관리를 위한 건전한 바디 테라피예요. 서비스와 관계없는 요청은 정중히 거절하고 있어요.</p>
+      </details>
+      <details class="faq-item reveal" style="--i:1">
+        <summary><span><span class="q">Q.</span>역할대행이란 뭔가요?</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <p class="a">고객이 원하는 상황과 목적에 맞춰 진심 어린 태도와 책임감으로 함께하며, 필요한 순간에 든든한 도움과 만족스러운 경험을 제공하는 맞춤형 서비스입니다.</p>
       </details>
       <details class="faq-item reveal" style="--i:2">
         <summary><span><span class="q">Q.</span>어떤 매니저가 방문하나요?</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
@@ -1288,8 +1295,8 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
       <span class="cc-spark s3" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-heart-fill"/></svg></span>
     </div>
     <div>
-      <span class="eyebrow reveal">Contact</span>
-      <h2 id="contact-title" class="h2 pop-chars">오늘의 피로,<br>모모에게 맡겨주세요</h2>
+      <span class="eyebrow reveal contact-eyebrow-r">Contact</span>
+      <h2 id="contact-title" class="h2 pop-chars contact-title-r">당신의 소중한 시간,<br>모모에게 맡겨주세요.</h2>
       <p class="contact-lead reveal">아이디를 복사해 친구 추가 후 "예약 문의"라고 남겨주세요. 원하는 날짜와 시간, 지역을 함께 알려주시면 더 빠르게 안내해 드려요.</p>
       <div class="ids">
         <div class="id-card id-kakao reveal">
