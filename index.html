@@ -215,7 +215,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* ============ Why momo (dark) ============ */
 /* 위: 제목 + 겹쳐 쌓인 사진 카드 / 아래: 번호가 붙은 줄 (마우스를 올리면 노랗게 채워지고 사진이 따라다님) */
-.why-top{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(32px,5vw,80px);align-items:center;margin-bottom:clamp(40px,6vw,72px)}
+.why-top{display:grid;grid-template-columns:1fr;gap:clamp(32px,5vw,80px);align-items:center;margin-bottom:clamp(40px,6vw,72px)}
 .card-stack{position:relative;aspect-ratio:1;max-width:400px;width:100%;justify-self:end}
 .cs-card{position:absolute;inset:8%;border-radius:var(--r-lg);overflow:hidden;background:var(--yellow);border:6px solid var(--cream);box-shadow:0 20px 40px rgba(0,0,0,.35);transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
 .cs-card img{width:100%;height:100%;object-fit:cover}
@@ -926,11 +926,6 @@ html,body{overflow-x:clip} /* 기울어진 띠가 화면 밖으로 1px 삐져나
         <h2 class="h2" id="why-title">모모가 다른 이유</h2>
         <p class="lead">신뢰는 진심으로. 모모가 매일 지키는 다섯 가지 약속이에요.</p>
       </div>
-      <div class="card-stack reveal" style="--i:1">
-        <span class="cs-card cs-3" aria-hidden="true"><img src="assets/cat-upside.jpg" alt="" width="736" height="1318" loading="lazy"></span>
-        <span class="cs-card cs-2" aria-hidden="true"><img src="assets/cat-paw.jpg" alt="" width="736" height="1318" loading="lazy"></span>
-        <span class="cs-card cs-1"><img src="assets/cat-swing.jpg" alt="그네를 타며 웃고 있는 검은 고양이 모모" width="1400" height="1380" loading="lazy"></span>
-      </div>
     </div>
     <ol class="why-rows">
       <li class="reveal" data-img="assets/cat-swing.jpg"><span class="idx">01</span><div><h3>신뢰는 진심에서 시작돼요</h3><p>첫 상담부터 마지막 인사까지, 처음 그 마음 그대로 한결같이 대할게요.</p></div><svg class="icon row-arrow" aria-hidden="true"><use href="#i-heart-fill"/></svg></li>
@@ -940,7 +935,6 @@ html,body{overflow-x:clip} /* 기울어진 띠가 화면 밖으로 1px 삐져나
       <li class="reveal" data-img="assets/cat-strut.jpg"><span class="idx">05</span><div><h3>믿고 맡기는 든든한 모모</h3><p>검증을 거친 전속 매니저만 찾아가요. 모모를 선택한 이유, 직접 느끼실 수 있게 증명할게요.</p></div><svg class="icon row-arrow" aria-hidden="true"><use href="#i-heart-fill"/></svg></li>
     </ol>
   </div>
-  <div class="row-float" id="rowFloat" aria-hidden="true"><img src="assets/cat-swing.jpg" alt="" width="1400" height="1380"></div>
 </section>
 
 <!-- ============ 고객이 들려주는 이야기 (게시판) ============ -->
