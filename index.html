@@ -602,8 +602,10 @@ html,body{overflow-x:clip} /* 기울어진 띠가 화면 밖으로 1px 삐져나
 .hero h1 .mask-in{white-space:nowrap}
 
 /* 소개: 사진을 끼운 큰 문장 + 스티커 카드 */
-.about-head{margin-bottom:clamp(20px,3vw,32px)}
-.about-head .h2{font-size:clamp(20px,2vw,26px);letter-spacing:-.03em;margin-top:12px}
+.about-split{display:grid;grid-template-columns:1fr 1fr;gap:24px clamp(32px,6vw,96px);align-items:end;margin-bottom:clamp(48px,6vw,80px)}
+.about-head .h2{margin-top:16px}
+.about-lead{font-size:clamp(16px,1.4vw,19px);line-height:1.75;color:var(--ink-2);max-width:560px}
+@media (max-width:900px){.about-split{grid-template-columns:1fr}}
 .statement{font-size:clamp(24px,3.6vw,52px);font-weight:800;letter-spacing:-.05em;line-height:1.28;color:var(--ink);max-width:1080px;margin-bottom:clamp(48px,7vw,96px)}
 .statement .pchip{transform:rotate(-4deg)}
 .statement .pchip:nth-of-type(2){transform:rotate(5deg)}
@@ -617,8 +619,8 @@ html,body{overflow-x:clip} /* 기울어진 띠가 화면 밖으로 1px 삐져나
 .bg-yellow .feature .ic{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
 .bg-yellow .feature:hover .ic{transform:rotate(-12deg) scale(1.12)}
 .bg-yellow .feature p{color:var(--ink-2)}
-.bg-yellow .feature-quote{box-shadow:6px 6px 0 #FF5C93}
-.bg-yellow .feature-quote:hover{box-shadow:10px 10px 0 #FF5C93;transform:translate(-3px,-3px)}
+.bg-yellow .feature-quote{box-shadow:6px 6px 0 #4A5D85}
+.bg-yellow .feature-quote:hover{box-shadow:10px 10px 0 #4A5D85;transform:translate(-3px,-3px)}
 
 /* 고객 이야기 카드: 살짝 기울어진 스티커 느낌 */
 .story-card{transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .45s,border-color .3s}
@@ -881,11 +883,13 @@ html,body{overflow-x:clip} /* 기울어진 띠가 화면 밖으로 1px 삐져나
 <!-- ============ 소개 ============ -->
 <section class="section bg-yellow" id="about" aria-labelledby="about-title">
   <div class="container">
-    <div class="about-head reveal">
-      <span class="eyebrow">About momo</span>
-      <h2 class="h2" id="about-title">여성 고객만을 위한<br>프리미엄 마사지, 모모</h2>
+    <div class="about-split">
+      <div class="about-head">
+        <span class="eyebrow reveal">About momo</span>
+        <h2 class="h2" id="about-title">여성 고객만을 위한<br>프리미엄 마사지, 모모</h2>
+      </div>
+      <p class="about-lead reveal">누구의 시선도 신경 쓰지 않고, 온전히 나에게만 집중하는 시간. 모모는 여성 고객님만 예약할 수 있는 방문 마사지 서비스예요. 처음 만나는 순간부터 마지막 인사까지, 편안함만 남겨드릴게요.</p>
     </div>
-    <p class="statement">누구의 시선도 신경 쓰지 않고, 온전히 나에게만 집중하는 시간. <span class="pchip" aria-hidden="true"><img src="assets/cat-upside.jpg" alt="" width="736" height="1318" loading="lazy"></span> 모모는 여성 고객님만 예약할 수 있는 방문 마사지 서비스예요. <span class="pchip" aria-hidden="true"><img src="assets/cat-paw.jpg" alt="" width="736" height="1318" loading="lazy"></span> 처음 만나는 순간부터 마지막 인사까지, 편안함만 남겨드릴게요.</p>
 
     <div class="features">
       <article class="feature reveal">
