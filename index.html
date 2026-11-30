@@ -752,6 +752,16 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
 .contact-eyebrow-r{display:flex}
 @media (min-width:901px){.faq-list{align-self:end}.contact .contact-lead{text-align:right}.contact .contact-note{justify-content:flex-end}}
 @media (max-width:900px){.contact-title-r{text-align:left}.contact-eyebrow-r{justify-content:flex-start}}
+/* 라인 칸: 칸 전체를 누르면 라인 친구 추가 */
+.id-line{position:relative;cursor:pointer}
+.id-line .add-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;background:#06C755;color:#fff;font-weight:800;font-size:15px;white-space:nowrap;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background-color .2s}
+.id-line .add-btn::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.id-line .add-btn:hover{background:#05b04b;transform:scale(1.04)}
+.id-line .copy-mini{position:relative;z-index:2;width:44px;min-height:44px;padding:0;justify-content:center;background:transparent;color:var(--text-muted);border:1.5px solid var(--line)}
+.id-line .copy-mini:hover{background:var(--cream);color:var(--ink)}
+.id-line .copy-mini.is-done{background:var(--success);color:#fff;border-color:var(--success)}
+.id-line .add-btn::after{border-radius:var(--r-md)}
+@media (max-width:420px){.id-line .add-btn{padding:0 14px;font-size:14px}}
 /* ============ 모바일·태블릿 최적화 ============ */
 /* 태블릿(601~900px): 요금은 기본 요금 전체 폭 + 연장·예약금 2단 */
 @media (min-width:601px) and (max-width:900px){
@@ -1251,7 +1261,7 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
             <div class="id-card id-line">
               <span class="logo-dot"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-chat"/></svg></span>
               <div class="meta"><span class="label">지원 라인 ID</span><p class="value" id="recruitLine">momo0045</p></div>
-              <button class="copy-btn" data-copy="recruitLine" data-name="라인"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>ID 복사</span></button>
+              <button class="copy-btn copy-mini" data-copy="recruitLine" data-name="라인" title="ID 복사"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="sr-only">ID 복사</span></button><a class="add-btn" href="https://line.me/ti/p/~momo0045" target="_blank" rel="noopener" aria-label="라인으로 친구 추가하기 (새 창)"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>친구 추가</span></a>
             </div>
           </div>
         </div>
@@ -1308,7 +1318,7 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
         <div class="id-card id-line reveal" style="--i:1">
           <span class="logo-dot"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-chat"/></svg></span>
           <div class="meta"><span class="label">라인 ID</span><p class="value" id="lineId">momo0045</p></div>
-          <button class="copy-btn" data-copy="lineId" data-name="라인"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>ID 복사</span></button>
+          <button class="copy-btn copy-mini" data-copy="lineId" data-name="라인" title="ID 복사"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="sr-only">ID 복사</span></button><a class="add-btn" href="https://line.me/ti/p/~momo0045" target="_blank" rel="noopener" aria-label="라인으로 친구 추가하기 (새 창)"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>친구 추가</span></a>
         </div>
       </div>
       <ul class="contact-note reveal">
@@ -1341,7 +1351,7 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
 
 <div class="mobile-cta" id="mobileCta">
   <a href="#contact" class="btn btn-yellow"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 예약</a>
-  <a href="#contact" class="btn btn-line">라인 예약</a>
+  <a href="https://line.me/ti/p/~momo0045" class="btn btn-line" target="_blank" rel="noopener">라인 예약</a>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
