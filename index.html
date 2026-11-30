@@ -748,6 +748,28 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
 .motion .cc-spark.s2{animation-delay:.5s}.motion .cc-spark.s3{animation-delay:1s}
 @keyframes sparkPop{0%,100%{transform:scale(.6) rotate(-10deg);opacity:.4}50%{transform:scale(1.1) rotate(8deg);opacity:1}}
 @media (max-width:900px){.contact-photo.contact-cat{aspect-ratio:auto!important}.contact-cat img{width:min(80%,340px)}}
+/* ===== 휴대폰 전용 배치 ===== */
+@media (max-width:900px){
+  /* 첫 화면: 고양이 그림을 글 위로 */
+  .hero-visual{order:-1;margin-top:8px}
+  .hero-row{display:flex;flex-direction:column}
+  /* 첫 화면 제목 글자 등장: 로딩 화면이 걷힌 뒤 시작 */
+  .motion:not(.loaded) .hero-pop .ch{opacity:0;transform:translateY(.6em) rotate(8deg) scale(.6)}
+  .hero-pop .pchip.ch{display:inline-grid}
+  /* 예약 상담: 고양이를 ID 칸 자리(설명 아래)로 */
+  .contact-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .contact-grid > div:not(.contact-photo){display:contents}
+  .contact .eyebrow{order:1}
+  .contact #contact-title{order:2}
+  .contact .contact-lead{order:3}
+  .contact-photo.contact-cat{order:4;margin-top:24px}
+  .contact .ids{order:5}
+  .contact .contact-note{order:6}
+  /* 이용 절차: 휴대폰 화면에 맞춘 고정 높이 */
+  .hs.is-pinned .hs-sticky{height:100svh;padding-block:calc(var(--header-h) + 8px) 90px}
+  .hs.is-pinned .hs-head{margin-bottom:20px}
+  .hs.is-pinned .hs-track > li{height:min(52svh,360px);min-height:0}
+}
 .contact-title-r,.contact-eyebrow-r{text-align:right;justify-content:flex-end;width:100%}
 .contact-eyebrow-r{display:flex}
 @media (min-width:901px){.faq-list{align-self:end}.contact .contact-lead{text-align:right}.contact .contact-note{justify-content:flex-end}}
@@ -1352,7 +1374,7 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
 
 <div class="mobile-cta" id="mobileCta">
   <a href="#contact" class="btn btn-yellow"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 예약</a>
-  <a href="https://line.me/ti/p/~momo0045" class="btn btn-line" target="_blank" rel="noopener">라인 예약</a>
+  <a href="https://line.me/ti/p/~momo0045" class="btn btn-line" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>라인 예약</a>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1508,6 +1530,27 @@ var SUPABASE_KEY = 'sb_publishable_slRDoOFCNfW2BM1iEEjbOA_ZEzZ9rmT';   // 예: e
     });
   });
 
+  /* 3-0) 휴대폰: 첫 화면 제목도 글자 하나씩 톡톡 튀어 오르게 (예약 상담 제목과 같은 모션) */
+  var heroH = document.getElementById('hero-title');
+  if(heroH && window.matchMedia('(max-width: 900px)').matches){
+    heroH.classList.remove('display');
+    var hk = 0;
+    (function wrap(node){
+      [].slice.call(node.childNodes).forEach(function(n){
+        if(n.nodeType === 3){
+          var frag = document.createDocumentFragment();
+          n.textContent.split('').forEach(function(c){
+            if(c === ' '){ frag.appendChild(document.createTextNode(' ')); return; }
+            var s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--c', hk++); s.textContent = c; frag.appendChild(s);
+          });
+          node.replaceChild(frag, n);
+        } else if(n.nodeType === 1 && !n.classList.contains('pchip')){ wrap(n); }
+        else if(n.nodeType === 1){ n.classList.add('ch'); n.style.setProperty('--c', hk++); }
+      });
+    })(heroH);
+    heroH.classList.add('pop-chars', 'hero-pop');
+  }
+
   /* 3) 제목을 줄 단위로 나눠 아래에서 올라오게 */
   each('.display, .section .h2:not(.pop-chars)', function(el){
     var parts = el.querySelector('.line') ? [].map.call(el.querySelectorAll('.line'), function(x){ return x.innerHTML; }) : el.innerHTML.split(/<br\s*\/?>/i);
@@ -1534,7 +1577,7 @@ var SUPABASE_KEY = 'sb_publishable_slRDoOFCNfW2BM1iEEjbOA_ZEzZ9rmT';   // 예: e
   observe([].slice.call(document.querySelectorAll('.statement')), {rootMargin:'0px 0px -20% 0px'});
 
   /* 5) 예약 상담 제목: 글자 하나씩 톡톡 */
-  each('.pop-chars', function(el){
+  each('.pop-chars:not(.hero-pop)', function(el){
     var k = 0;
     el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map(function(line){
       return line.trim().split('').map(function(c){ return c === ' ' ? ' ' : '<span class="ch" style="--c:' + (k++) + '">' + c + '</span>'; }).join('');
@@ -1569,7 +1612,7 @@ var SUPABASE_KEY = 'sb_publishable_slRDoOFCNfW2BM1iEEjbOA_ZEzZ9rmT';   // 예: e
   if(hs && vp && track){
     var pinned = false, dist = 0;
     var layout = function(){
-      var want = motion && window.innerWidth > 900 && window.innerHeight > 620;
+      var want = motion && window.innerHeight > 520;
       hs.classList.toggle('is-pinned', want);
       pinned = want;
       if(pinned){
@@ -1594,6 +1637,10 @@ var SUPABASE_KEY = 'sb_publishable_slRDoOFCNfW2BM1iEEjbOA_ZEzZ9rmT';   // 예: e
         if(next) next.disabled = vp.scrollLeft > max - 4;
       }
       if(bar) bar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+      // 고정된 동안 제목이 확실히 보이도록
+      if(pinned && hs.getBoundingClientRect().top < window.innerHeight * 0.8){
+        [].forEach.call(hs.querySelectorAll('.reveal:not(.is-in), .split:not(.is-in)'), function(el){ el.classList.add('is-in'); });
+      }
     };
     // 스크롤할 때마다 바로 위치 계산 (계산이 가벼워 프레임마다 처리해도 부담 없음)
     var req = function(){ update(); };
