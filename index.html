@@ -755,7 +755,9 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
 /* ===== 휴대폰 전용 배치 ===== */
 @media (max-width:900px){
   /* 첫 화면: 고양이 그림을 글 위로 */
-  .hero-visual{order:-1;margin-top:-12%;margin-bottom:-15%}
+  .hero-visual{order:-1;margin-top:4px;margin-bottom:6px}
+  .hero-visual .couple{aspect-ratio:820/560!important;overflow:hidden}
+  .hero-visual .couple img{object-position:50% 52%}
   .hero-row{margin-top:4px!important}
   /* 첫 화면 제목: 로딩이 걷힌 뒤 글자가 크게 튀어 오르며 등장 */
   .hero-pop .ch{transition:none!important}
@@ -810,7 +812,7 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
   .head{margin-bottom:32px}
   .h2{font-size:clamp(26px,7.4vw,34px)}
   .lead{font-size:16px}
-  .hero-copy{padding-block:28px 0;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .hero-copy{padding-block:0 0;display:flex;flex-direction:column;align-items:center;text-align:center}
   .hero-cta{justify-content:center;width:100%}
   .hero-trust{justify-content:center}
   .couple{max-width:none}
