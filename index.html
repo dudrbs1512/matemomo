@@ -571,6 +571,9 @@ html,body{overflow-x:clip} /* 기울어진 띠가 화면 밖으로 1px 삐져나
 .motion .header{transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1),background-color .26s,box-shadow .26s}
 .motion.ready .hero .ow-badge{transition-delay:.05s}
 .motion.ready .hero-visual{transition-delay:.15s}
+/* 첫 화면 설명 문장: 스크롤 없이 첫 화면에서 바로 보이도록 고양이와 함께 등장 */
+.motion:not(.ready) .hero-lead{opacity:0;transform:translateY(14px)}
+.motion .hero-lead{transition:opacity .5s ease .3s,transform .6s cubic-bezier(.22,1,.36,1) .3s}
 .motion.ready .header{transition-delay:0s}
 .loader-inner{display:flex;flex-direction:column;align-items:center;gap:8px}
 /* 아이폰 카카오톡: 주소창/툴바가 접히며 화면 높이가 바뀌어도 로고가 위아래로 움직이지 않게 위쪽 기준 고정 위치 */
@@ -1016,7 +1019,7 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
     <h1 id="hero-title" class="display"><span class="line">좋은 사람에게 받는,</span><span class="line">기분 좋은 <span class="pchip pchip-heart" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-heart-fill"/></svg></span> 만남.</span></h1>
     <div class="hero-row">
     <div class="hero-copy">
-      <p class="hero-lead reveal m-reveal"><strong>오늘, 나만을 위한 사람이 필요하다면.</strong> 몸은 편안하게, 마음은 든든하게. 지친 몸을 풀어주는 케어부터 혼자이고 싶지 않은 순간의 동행까지, 여성만을 위한 모모.</p>
+      <p class="hero-lead"><strong>오늘, 나만을 위한 사람이 필요하다면.</strong> 몸은 편안하게, 마음은 든든하게. 지친 몸을 풀어주는 케어부터 혼자이고 싶지 않은 순간의 동행까지, 여성만을 위한 모모.</p>
       <div class="hero-cta reveal m-reveal" style="--i:1">
         <a href="#contact" class="btn btn-dark"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>예약 상담하기</a>
         <a href="#price" class="btn btn-line">이용 요금 보기</a>
@@ -1794,26 +1797,68 @@ var SUPABASE_KEY = 'sb_publishable_slRDoOFCNfW2BM1iEEjbOA_ZEzZ9rmT';   // 예: e
   var cta = document.querySelector('.hero-cta');
   var badge = document.querySelector('.hero .ow-badge');
   var hv = document.querySelector('.hero-visual');
+  var lead = document.querySelector('.hero-lead');
   var mq = window.matchMedia('(max-width: 900px)');
-  var lastW = 0;
-  function place(){
+  var lastW = 0, minH = 0, applied = -1;
+  // 실제로 보이는 높이: 카카오톡(아이폰·갤럭시)·사파리·삼성 인터넷은 위아래 막대가 펴지고 접힐 때마다 높이가 달라짐.
+  // 막대가 모두 펴진 상태(가장 작은 높이)를 기준으로 해야 어떤 상태로 열려도 설명 문장까지 한 화면에 들어옴.
+  var probe = null;
+  if(window.CSS && CSS.supports && CSS.supports('height', '100svh')){
+    probe = document.createElement('div');
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:100svh;visibility:hidden;pointer-events:none;z-index:-1';
+    document.body.appendChild(probe);
+  }
+  function visibleH(){
+    var hs = [window.innerHeight, document.documentElement.clientHeight];
+    if(window.visualViewport) hs.push(window.visualViewport.height);
+    if(probe) hs.push(probe.getBoundingClientRect().height);
+    var h = 9999; hs.forEach(function(v){ if(v > 200 && v < h) h = v; });
+    return Math.round(h);
+  }
+  function place(force){
     if(!cta || !badge || !hv) return;
-    badge.style.marginTop = ''; hv.style.marginTop = ''; cta.style.marginTop = '';
-    if(!mq.matches) return;
-    var vh = Math.min(window.innerHeight || 9999, document.documentElement.clientHeight);   // 카카오톡·사파리에서 실제로 보이는 높이
-    var top = 0, el = cta; while(el){ top += el.offsetTop; el = el.offsetParent; }   // 등장 효과로 움직인 값은 빼고 실제 자리로 계산
-    var extra = Math.min(520, vh + 24 - top);              // 버튼이 첫 화면 아래에 오도록 필요한 높이 (태블릿처럼 아주 긴 화면은 최대 300px만)
+    var h = visibleH();
+    if(!force && minH && h >= minH) return;            // 더 작은 높이가 확인될 때만 다시 맞춤
+    minH = minH ? Math.min(minH, h) : h;
+    var couple = hv.querySelector('.couple');
+    badge.style.marginTop = ''; hv.style.marginTop = ''; if(lead) lead.style.marginTop = '';
+    if(couple){ couple.style.width = ''; couple.style.marginInline = ''; }
+    if(!mq.matches){ applied = 0; return; }
+    // 작은 휴대폰(아이폰 SE·미니, 작은 갤럭시): 설명 문장이 화면 밖으로 밀리면 고양이 그림을 그만큼만 줄여서 한 화면에 맞춤
+    if(couple && lead){
+      var lt = 0, e2 = lead; while(e2){ lt += e2.offsetTop; e2 = e2.offsetParent; }
+      var over = lt + lead.offsetHeight - (minH - 8);
+      if(over > 0){
+        var chH = couple.offsetHeight;
+        var scale = Math.max(.4, (chH - over) / chH);
+        couple.style.width = (scale * 100).toFixed(2) + '%';
+        couple.style.marginInline = 'auto';
+      }
+    }
+    var top = 0, el = lead || cta; while(el){ top += el.offsetTop; el = el.offsetParent; }   // 등장 효과로 움직인 값은 빼고 실제 자리로 계산
+    var bottom = top + (lead || cta).offsetHeight;
+    var extra = Math.min(420, minH - 8 - bottom);      // 설명 문장 끝이 화면 바닥 8px 위에 오도록 (버튼은 그 바로 아래, 화면 밖)
+    applied = Math.max(0, extra);
     if(extra > 0){
-      badge.style.marginTop = Math.round(extra * .45) + 'px';
-      hv.style.marginTop = Math.round(4 + extra * .55) + 'px';
+      // 남는 공간을 헤더~배지, 제목~고양이, 고양이~설명에 고르게 나눠서 자연스럽게
+      badge.style.marginTop = Math.round(extra * .25) + 'px';
+      hv.style.marginTop = Math.round(4 + extra * .4) + 'px';
+      if(lead) lead.style.marginTop = Math.round(parseFloat(getComputedStyle(lead).marginTop) + extra * .35) + 'px';
     }
   }
-  window.addEventListener('load', place);
-  if(document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-  // iOS는 스크롤할 때 주소창 때문에 resize가 자주 발생하므로, 가로 폭이 바뀔 때만 다시 계산
-  window.addEventListener('resize', function(){ if(window.innerWidth !== lastW){ lastW = window.innerWidth; place(); } });
+  var refit = function(){ place(true); };
+  window.addEventListener('load', refit);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+  window.addEventListener('resize', function(){
+    if(window.innerWidth !== lastW){ lastW = window.innerWidth; minH = 0; place(true); return; }   // 화면 회전·창 크기 변경
+    if(window.scrollY < 30) place(false);              // 맨 위에서 막대가 펴지며 화면이 작아졌을 때만 다시 맞춤 (스크롤 중엔 움직이지 않음)
+  });
+  if(window.visualViewport) window.visualViewport.addEventListener('resize', function(){ if(window.scrollY < 30) place(false); });
+  // 일부 인앱 브라우저는 막대가 펴질 때 resize 신호를 늦게/안 보냄 → 처음 4초 동안은 0.25초마다 확인
+  var checks = 0, iv = setInterval(function(){ if(++checks > 16){ clearInterval(iv); return; } if(window.scrollY < 30) place(false); }, 250);
   lastW = window.innerWidth;
-  place();
+  place(true);
 })();
 
 /* ============ 고객이 들려주는 이야기 (Supabase) ============ */(function(){
