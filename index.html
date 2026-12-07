@@ -853,17 +853,19 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
 .contact-eyebrow-r{display:flex}
 @media (min-width:901px){.faq-list{align-self:end}.contact .contact-lead{text-align:right}.contact .contact-note{justify-content:flex-end}}
 @media (max-width:900px){.contact-title-r{text-align:left}.contact-eyebrow-r{justify-content:flex-start}}
-/* 라인 칸: 칸 전체를 누르면 라인 친구 추가 */
-.id-line{position:relative;cursor:pointer}
-.id-line .add-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;background:#06C755;color:#fff;font-weight:800;font-size:15px;white-space:nowrap;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background-color .2s}
-.id-line .add-btn::after{content:"";position:absolute;inset:0;border-radius:inherit}
-.id-line .add-btn:hover{background:#05b04b;transform:scale(1.04)}
-.id-line .copy-mini{position:relative;z-index:2;width:44px;min-height:44px;padding:0;justify-content:center;background:transparent;color:var(--text-muted);border:1.5px solid var(--line)}
-.id-line .copy-mini:hover{background:var(--cream);color:var(--ink)}
-.id-line .copy-mini.is-done{background:var(--success);color:#fff;border-color:var(--success)}
-.id-line .add-btn::after{border-radius:var(--r-md)}
+/* 라인·카카오톡 칸: 칸 전체를 누르면 바로 연결 */
+.id-link{position:relative;cursor:pointer}
+.id-link .add-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;background:#06C755;color:#fff;font-weight:800;font-size:15px;white-space:nowrap;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background-color .2s}
+.id-link .add-btn::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.id-link .add-btn:hover{background:#05b04b;transform:scale(1.04)}
+.id-kakao .add-btn{background:#FEE500;color:#191919}
+.id-kakao .add-btn:hover{background:#F5DC00}
+.id-link .copy-mini{position:relative;z-index:2;width:44px;min-height:44px;padding:0;justify-content:center;background:transparent;color:var(--text-muted);border:1.5px solid var(--line)}
+.id-link .copy-mini:hover{background:var(--cream);color:var(--ink)}
+.id-link .copy-mini.is-done{background:var(--success);color:#fff;border-color:var(--success)}
+.id-link .add-btn::after{border-radius:var(--r-md)}
 .id-card .value{white-space:nowrap}
-@media (max-width:420px){.id-line{gap:10px}.id-line .add-btn{padding:0 12px;font-size:14px;gap:4px}.id-line .add-btn .icon{display:none}.id-line .copy-mini{width:40px;min-height:40px}.id-card .value{font-size:17px}}
+@media (max-width:420px){.id-link{gap:10px}.id-link .add-btn{padding:0 12px;font-size:14px;gap:4px}.id-link .add-btn .icon{display:none}.id-link .copy-mini{width:40px;min-height:40px}.id-card .value{font-size:17px}}
 /* ============ 모바일·태블릿 최적화 ============ */
 /* 태블릿(601~900px): 요금은 기본 요금 전체 폭 + 연장·예약금 2단 */
 @media (min-width:601px) and (max-width:900px){
@@ -1398,12 +1400,12 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
         <div class="apply reveal" style="--i:4">
           <p class="apply-title">아이디를 친구 추가하고 <b>"매니저 지원"</b>이라고 메시지를 남겨주세요.</p>
           <div class="ids">
-            <div class="id-card id-kakao">
+            <div class="id-card id-kakao id-link">
               <span class="logo-dot"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-chat"/></svg></span>
               <div class="meta"><span class="label">지원 카카오톡 ID</span><p class="value" id="recruitKakao">momo0025</p></div>
-              <button class="copy-btn" data-copy="recruitKakao" data-name="카카오톡"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>ID 복사</span></button>
+              <button class="copy-btn copy-mini" data-copy="recruitKakao" data-name="카카오톡" title="ID 복사"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="sr-only">ID 복사</span></button><a class="add-btn" href="https://open.kakao.com/o/sjg7mt0i" target="_blank" rel="noopener" aria-label="카카오톡 오픈채팅으로 바로 상담하기 (새 창)"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>바로 채팅</span></a>
             </div>
-            <div class="id-card id-line">
+            <div class="id-card id-line id-link">
               <span class="logo-dot"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-chat"/></svg></span>
               <div class="meta"><span class="label">지원 라인 ID</span><p class="value" id="recruitLine">momo0045</p></div>
               <button class="copy-btn copy-mini" data-copy="recruitLine" data-name="라인" title="ID 복사"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="sr-only">ID 복사</span></button><a class="add-btn" href="https://line.me/ti/p/~momo0045" target="_blank" rel="noopener" aria-label="라인으로 친구 추가하기 (새 창)"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>친구 추가</span></a>
@@ -1455,12 +1457,12 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
       <h2 id="contact-title" class="h2 pop-chars contact-title-r">당신의 소중한 시간,<br>모모에게 맡겨주세요.</h2>
       <p class="contact-lead reveal">아이디 친구 추가 후 "예약 문의"라고 남겨주세요. 원하는 날짜와 시간, 지역을 함께 알려주시면 더 빠르게 안내해 드려요.</p>
       <div class="ids">
-        <div class="id-card id-kakao reveal">
+        <div class="id-card id-kakao id-link reveal">
           <span class="logo-dot"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-chat"/></svg></span>
           <div class="meta"><span class="label">카카오톡 ID</span><p class="value" id="kakaoId">momo0025</p></div>
-          <button class="copy-btn" data-copy="kakaoId" data-name="카카오톡"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>ID 복사</span></button>
+          <button class="copy-btn copy-mini" data-copy="kakaoId" data-name="카카오톡" title="ID 복사"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="sr-only">ID 복사</span></button><a class="add-btn" href="https://open.kakao.com/o/sjg7mt0i" target="_blank" rel="noopener" aria-label="카카오톡 오픈채팅으로 바로 상담하기 (새 창)"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>바로 채팅</span></a>
         </div>
-        <div class="id-card id-line reveal" style="--i:1">
+        <div class="id-card id-line id-link reveal" style="--i:1">
           <span class="logo-dot"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-chat"/></svg></span>
           <div class="meta"><span class="label">라인 ID</span><p class="value" id="lineId">momo0045</p></div>
           <button class="copy-btn copy-mini" data-copy="lineId" data-name="라인" title="ID 복사"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="sr-only">ID 복사</span></button><a class="add-btn" href="https://line.me/ti/p/~momo0045" target="_blank" rel="noopener" aria-label="라인으로 친구 추가하기 (새 창)"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>친구 추가</span></a>
@@ -1495,7 +1497,7 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
 </footer>
 
 <div class="mobile-cta" id="mobileCta">
-  <a href="#contact" class="btn btn-yellow"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 예약</a>
+  <a href="https://open.kakao.com/o/sjg7mt0i" class="btn btn-yellow" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 예약</a>
   <a href="https://line.me/ti/p/~momo0045" class="btn btn-line" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>라인 예약</a>
 </div>
 
