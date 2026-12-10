@@ -2233,7 +2233,20 @@ var SUPABASE_KEY = 'sb_publishable_slRDoOFCNfW2BM1iEEjbOA_ZEzZ9rmT';   // 예: e
   // 휴대폰 판별: 주소창 '데스크톱 사이트 보기'를 켠 휴대폰도 손가락 터치 화면이면 휴대폰으로 봄
   var coarse = window.matchMedia && (matchMedia('(pointer:coarse)').matches || matchMedia('(any-pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches);
   var isMobile = /Android|iPhone|iPad|iPod|Mobile|KAKAOTALK|SamsungBrowser/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh|Linux/.test(navigator.userAgent)) || coarse;
-  if (isMobile) return; // 휴대폰: 링크 그대로 카카오톡 열기
+  if (isMobile) {
+    // 갤럭시(안드로이드): qr.kakao.com 새 창이 자동으로 카카오톡을 여는 건 크롬·삼성 인터넷이 막아서 화면이 멈춤.
+    // 그래서 누르는 순간 카카오톡 앱을 직접 엶 (앱이 없으면 플레이스토어로).
+    if (/Android/i.test(navigator.userAgent) || (/Linux/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) {
+      var code = 'VWyqpmTmOkTF.bNEM7tpgrWfhwY-';
+      var intent = 'intent://' + code + '#Intent;scheme=kakaotalkqrcode;package=com.kakao.talk;S.browser_fallback_url=' +
+        encodeURIComponent('https://play.google.com/store/apps/details?id=com.kakao.talk') + ';end';
+      document.querySelectorAll('.kakao-add').forEach(function(a){
+        a.removeAttribute('target');
+        a.addEventListener('click', function(e){ e.preventDefault(); location.href = intent; });
+      });
+    }
+    return; // 아이폰: 링크 그대로 카카오톡 열기
+  }
   var box = document.getElementById('kqr'), last = null;
   function close(){ box.classList.remove('open'); if (last) last.focus(); }
   document.querySelectorAll('.kakao-add').forEach(function(a){
