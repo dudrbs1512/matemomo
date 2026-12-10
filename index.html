@@ -2230,7 +2230,9 @@ var SUPABASE_KEY = 'sb_publishable_slRDoOFCNfW2BM1iEEjbOA_ZEzZ9rmT';   // 예: e
 </div>
 <script>
 (function(){
-  var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+  // 휴대폰 판별: 주소창 '데스크톱 사이트 보기'를 켠 휴대폰도 손가락 터치 화면이면 휴대폰으로 봄
+  var coarse = window.matchMedia && (matchMedia('(pointer:coarse)').matches || matchMedia('(any-pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches);
+  var isMobile = /Android|iPhone|iPad|iPod|Mobile|KAKAOTALK|SamsungBrowser/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh|Linux/.test(navigator.userAgent)) || coarse;
   if (isMobile) return; // 휴대폰: 링크 그대로 카카오톡 열기
   var box = document.getElementById('kqr'), last = null;
   function close(){ box.classList.remove('open'); if (last) last.focus(); }
