@@ -1403,7 +1403,7 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
             <div class="id-card id-kakao id-link">
               <span class="logo-dot"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-chat"/></svg></span>
               <div class="meta"><span class="label">지원 카카오톡 ID</span><p class="value" id="recruitKakao">momo0025</p></div>
-              <button class="copy-btn copy-mini" data-copy="recruitKakao" data-name="카카오톡" title="ID 복사"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="sr-only">ID 복사</span></button><a class="add-btn kakao-add" href="https://qr.kakao.com/talk/VWyqpmTmOkTF.bNEM7tpgrWfhwY-" target="_blank" rel="noopener" aria-label="카카오톡으로 친구 추가하기"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>친구 추가</span></a>
+              <button class="copy-btn copy-mini" data-copy="recruitKakao" data-name="카카오톡" title="ID 복사"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="sr-only">ID 복사</span></button><a class="add-btn" href="https://open.kakao.com/o/sjg7mt0i" target="_blank" rel="noopener" aria-label="카카오톡 오픈채팅으로 바로 상담하기 (새 창)"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>바로 채팅</span></a>
             </div>
             <div class="id-card id-line id-link">
               <span class="logo-dot"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-chat"/></svg></span>
@@ -1460,7 +1460,7 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
         <div class="id-card id-kakao id-link reveal">
           <span class="logo-dot"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-chat"/></svg></span>
           <div class="meta"><span class="label">카카오톡 ID</span><p class="value" id="kakaoId">momo0025</p></div>
-          <button class="copy-btn copy-mini" data-copy="kakaoId" data-name="카카오톡" title="ID 복사"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="sr-only">ID 복사</span></button><a class="add-btn kakao-add" href="https://qr.kakao.com/talk/VWyqpmTmOkTF.bNEM7tpgrWfhwY-" target="_blank" rel="noopener" aria-label="카카오톡으로 친구 추가하기"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>친구 추가</span></a>
+          <button class="copy-btn copy-mini" data-copy="kakaoId" data-name="카카오톡" title="ID 복사"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="sr-only">ID 복사</span></button><a class="add-btn" href="https://open.kakao.com/o/sjg7mt0i" target="_blank" rel="noopener" aria-label="카카오톡 오픈채팅으로 바로 상담하기 (새 창)"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>바로 채팅</span></a>
         </div>
         <div class="id-card id-line id-link reveal" style="--i:1">
           <span class="logo-dot"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-chat"/></svg></span>
@@ -1497,7 +1497,7 @@ h1,h2,h3,.h2,.display,.statement-text,.logo-word,.loader-word,.footer-word,.pull
 </footer>
 
 <div class="mobile-cta" id="mobileCta">
-  <a href="https://qr.kakao.com/talk/VWyqpmTmOkTF.bNEM7tpgrWfhwY-" class="btn btn-yellow kakao-add" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 예약</a>
+  <a href="https://open.kakao.com/o/sjg7mt0i" class="btn btn-yellow" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 예약</a>
   <a href="https://line.me/ti/p/~momo0045" class="btn btn-line" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>라인 예약</a>
 </div>
 
@@ -2203,57 +2203,6 @@ var SUPABASE_KEY = 'sb_publishable_slRDoOFCNfW2BM1iEEjbOA_ZEzZ9rmT';   // 예: e
   });
 
   load(true);
-})();
-</script>
-
-<!-- 카카오톡 친구 추가: 휴대폰은 바로 카카오톡, 컴퓨터는 QR 창 -->
-<style>
-.kqr{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(31,43,68,.55)}
-.kqr.open{display:flex}
-.kqr-box{position:relative;width:min(340px,100%);background:#FFF8E6;border:3px solid var(--ink,#1F2B44);border-radius:24px;box-shadow:8px 8px 0 var(--ink,#1F2B44);padding:28px 24px 24px;text-align:center;color:var(--ink,#1F2B44)}
-.kqr-box h3{font-size:20px;font-weight:800}
-.kqr-box p{margin-top:6px;font-size:14px;line-height:1.5;opacity:.8}
-.kqr-box .q{margin:18px auto 0;width:200px;height:200px;padding:14px;background:#fff;border-radius:14px}
-.kqr-box .q img{width:100%;height:100%;display:block}
-.kqr-box .id{margin-top:14px;font-weight:800;font-size:16px}
-.kqr-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;font-size:24px;line-height:1;color:inherit;cursor:pointer}
-.kqr-x:hover{background:rgba(31,43,68,.08)}
-</style>
-<div class="kqr" id="kqr" role="dialog" aria-modal="true" aria-labelledby="kqrTitle">
-  <div class="kqr-box">
-    <button class="kqr-x" type="button" aria-label="닫기">&times;</button>
-    <h3 id="kqrTitle">카카오톡 친구 추가</h3>
-    <p>휴대폰 카메라로 QR코드를 찍으면<br>카카오톡 친구 추가 화면이 열려요.</p>
-    <div class="q"><img src="assets/qr-kakao.svg" alt="카카오톡 momo0025 친구 추가 QR코드" width="200" height="200"></div>
-    <p class="id">카카오톡 ID · momo0025</p>
-  </div>
-</div>
-<script>
-(function(){
-  // 휴대폰 판별: 주소창 '데스크톱 사이트 보기'를 켠 휴대폰도 손가락 터치 화면이면 휴대폰으로 봄
-  var coarse = window.matchMedia && (matchMedia('(pointer:coarse)').matches || matchMedia('(any-pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches);
-  var isMobile = /Android|iPhone|iPad|iPod|Mobile|KAKAOTALK|SamsungBrowser/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh|Linux/.test(navigator.userAgent)) || coarse;
-  if (isMobile) {
-    // 갤럭시(안드로이드): qr.kakao.com 새 창이 자동으로 카카오톡을 여는 건 크롬·삼성 인터넷이 막아서 화면이 멈춤.
-    // 그래서 누르는 순간 카카오톡 앱을 직접 엶 (앱이 없으면 플레이스토어로).
-    if (/Android/i.test(navigator.userAgent) || (/Linux/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) {
-      var code = 'VWyqpmTmOkTF.bNEM7tpgrWfhwY-';
-      var intent = 'intent://' + code + '#Intent;scheme=kakaotalkqrcode;package=com.kakao.talk;S.browser_fallback_url=' +
-        encodeURIComponent('https://play.google.com/store/apps/details?id=com.kakao.talk') + ';end';
-      document.querySelectorAll('.kakao-add').forEach(function(a){
-        a.removeAttribute('target');
-        a.addEventListener('click', function(e){ e.preventDefault(); location.href = intent; });
-      });
-    }
-    return; // 아이폰: 링크 그대로 카카오톡 열기
-  }
-  var box = document.getElementById('kqr'), last = null;
-  function close(){ box.classList.remove('open'); if (last) last.focus(); }
-  document.querySelectorAll('.kakao-add').forEach(function(a){
-    a.addEventListener('click', function(e){ e.preventDefault(); last = a; box.classList.add('open'); box.querySelector('.kqr-x').focus(); });
-  });
-  box.addEventListener('click', function(e){ if (e.target === box || e.target.closest('.kqr-x')) close(); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && box.classList.contains('open')) close(); });
 })();
 </script>
 </body>
